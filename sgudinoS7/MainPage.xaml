@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="sgudinoS7.MainPage">
+
+    <VerticalStackLayout Padding="30,0" Spacing="25">
+        <Label Text="Lista de Estudiantes" Style="{StaticResource Headline}" HorizontalOptions="Center" />
+
+        <CollectionView x:Name="listEstudiantes" HeightRequest="400">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="10">
+                        <Label Text="{Binding name, StringFormat='Name: {0}'}" FontSize="18" FontAttributes="Bold" />
+                        <Label Text="{Binding age, StringFormat='Age: {0}'}" FontSize="14" />
+                        <Label Text="{Binding email, StringFormat='Email: {0}'}" FontSize="14" />
+                        <Label Text="{Binding id, StringFormat='ID: {0}'}" FontSize="14" />
+                        <HorizontalStackLayout Spacing="10">
+                            <Button Text="Editar" Clicked="OnEditClicked" CommandParameter="{Binding .}" />
+                            <Button Text="Eliminar" Clicked="OnDeleteClicked" CommandParameter="{Binding .}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Agregar Estudiante" Clicked="OnAddStudentClicked" HorizontalOptions="Fill" />
+    </VerticalStackLayout>
+
+</ContentPage>
